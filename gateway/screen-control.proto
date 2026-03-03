@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package screencontrol;
+
+option go_package = "github.com/openclaw/openclaw/pkg/screencontrol";
+
+// ScreenControlService handles screen streaming from clients
+service ScreenControlService {
+  // StreamFrames establishes a bidirectional stream for encrypted frames
+  rpc StreamFrames(stream FramePacket) returns (stream StreamResponse) {}
+  
+  // GetStatus retrieves the current streaming status
+  rpc GetStatus(StatusRequest) returns (StatusResponse) {}
+  
+  // PauseStream pauses the current stream
+  rpc PauseStream(PauseRequest) returns (PauseResponse) {}
+  
+  // ResumeStream resumes a paused stream
+  rpc ResumeStream(ResumeRequest) returns (ResumeResponse) {}
+}
+
+// FramePacket represents an encrypted screen frame
+message FramePacket {
+  string type = 1;                    // "frame"
+  bytes data = 2;                     // Encrypted frame data
+  int64 timestamp = 3;                // Unix timestamp in milliseconds
+  uint32 sequence_number = 4;         // Frame sequence counter
+  string session_id = 5;              // OpenClaw session token
+}
+
+// StreamResponse acknowledges frame receipt
+message StreamResponse {
+  string status = 1;                  // "ok" or "error"
+  string message = 2;                 // Optional message
+  string frame_id = 3;                // Frame identifier
+  int64 received_at = 4;              // Server timestamp
+}
+
+// StatusRequest queries streaming status
+message StatusRequest {
+  string session_id = 1;
+}
+
+// StatusResponse returns streaming status
+message StatusResponse {
+  bool is_streaming = 1;
+  uint64 frames_sent = 2;
+  uint64 bytes_encrypted = 3;
+  string connection_status = 4;
+  int64 last_frame_time = 5;
+}
+
+// PauseRequest pauses the stream
+message PauseRequest {
+  string session_id = 1;
+}
+
+// PauseResponse acknowledges pause
+message PauseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// ResumeRequest resumes the stream
+message ResumeRequest {
+  string session_id = 1;
+}
+
+// ResumeResponse acknowledges resume
+message ResumeResponse {
+  bool success = 1;
+  string message = 2;
+}
