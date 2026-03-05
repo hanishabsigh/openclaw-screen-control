@@ -1,0 +1,45 @@
+{
+  "name": "OpenClawScreenControl",
+  "version": "1.0",
+  "bundleIdentifier": "com.openclaw.screen-control",
+  "targets": [
+    {
+      "name": "OpenClawScreenControl",
+      "type": "application",
+      "platform": "macOS",
+      "minimumDeploymentTarget": "13.0",
+      "sources": [
+        "OpenClawScreenControl/App.swift",
+        "OpenClawScreenControl/MenuBarView.swift",
+        "OpenClawScreenControl/WebSocketClient.swift"
+      ],
+      "resources": [
+        "Info.plist"
+      ],
+      "dependencies": [],
+      "linkerFlags": [],
+      "frameworkSearchPaths": [],
+      "frameworks": [
+        "Foundation",
+        "SwiftUI",
+        "Combine"
+      ]
+    }
+  ],
+  "configurations": {
+    "Debug": {
+      "buildSettings": {
+        "DEBUG_INFORMATION_FORMAT": "dwarf",
+        "OPTIMIZATION_LEVEL": "-Onone",
+        "SWIFT_OPTIMIZATION_LEVEL": "-Onone"
+      }
+    },
+    "Release": {
+      "buildSettings": {
+        "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+        "OPTIMIZATION_LEVEL": "-O",
+        "SWIFT_OPTIMIZATION_LEVEL": "-O"
+      }
+    }
+  }
+}
