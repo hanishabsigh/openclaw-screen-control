@@ -9,7 +9,8 @@
   "dependencies": {
     "next": "^14",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
     "tailwindcss": "^4",
