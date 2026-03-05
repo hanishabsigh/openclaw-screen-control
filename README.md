@@ -1,44 +1,22 @@
 # OpenClaw Screen Control
 
-**Real-time remote screen control for OpenClaw agents.** Monitor and control paired macOS/Linux/Windows devices via OpenClaw.
-
-**Status:** MVP development (target: Mar 10, 2026)
-**Integration:** OpenClaw nodes API
+OpenClaw plugin for remote screen control via OpenClaw CLI and browser.
 
 ## Features
-
-- Real-time screen mirroring via WebSocket
-- Remote mouse & keyboard control
-- Screen-locked mode (view-only)
-- Gesture support (swipe, pinch, drag)
-- Low-latency video streaming
-
-## Architecture
-
-```
-┌─ OpenClaw Gateway
-│  └─ nodes.run() → Device agents
-│     └─ Screen capture (1080p@30fps)
-│     └─ Mouse/keyboard events
-│
-└─ Web Client
-   └─ WebSocket streaming
-   └─ Input multiplexer
-```
+- Remote screen capture
+- Cursor control
+- Keyboard input
+- Screen recording
 
 ## Quick Start
 
 ```bash
-npm install
-npm run dev
+openclaw screen capture
+openclaw screen record --duration 10
 ```
 
-## Development
+## Installation
+See [docs/INSTALL.md](docs/INSTALL.md)
 
-- Node.js 18+
-- TypeScript
-- React + TailwindCSS
-
----
-
-**Launch:** MVP by Mar 10, 2026
+## Contributing
+All contributions welcome. Open issues for bugs/features.
